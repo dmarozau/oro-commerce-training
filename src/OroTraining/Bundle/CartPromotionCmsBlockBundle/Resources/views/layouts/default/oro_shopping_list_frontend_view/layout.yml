@@ -1,0 +1,12 @@
+layout:
+  actions:
+    - '@setBlockTheme':
+        themes: 'layout.html.twig'
+    - '@add':
+        id: cart_promotion_cms_blocks
+        parentId: page_content
+        blockType: block
+        options:
+          visible: true
+          vars:
+            cmsblocks: '=data["cart_promotion_cms_block"].getCmsBlockAliases(data["entity"])'

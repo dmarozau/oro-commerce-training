@@ -1,0 +1,5 @@
+{% block _cart_promotion_cms_blocks_widget %}
+    {% for alias in block.vars.cmsblocks %}
+        {{ content_block(alias) }}
+    {% endfor %}
+{% endblock %}
