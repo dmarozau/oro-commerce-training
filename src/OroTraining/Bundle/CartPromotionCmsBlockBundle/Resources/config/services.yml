@@ -1,0 +1,6 @@
+services:
+    OroTraining\Bundle\CartPromotionCmsBlockBundle\Form\Extension\PromotionTypeExtension:
+        arguments:
+            - '@oro_entity_config.provider.extend'
+        tags:
+            - { name: form.type_extension, extended_type: Oro\Bundle\PromotionBundle\Form\Type\PromotionType }
