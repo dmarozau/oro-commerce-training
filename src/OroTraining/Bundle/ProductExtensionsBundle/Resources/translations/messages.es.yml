@@ -1,0 +1,9 @@
+oro_training:
+    product_extensions:
+        product:
+            external_id:
+                label: 'ID Externo'
+            packaging_type:
+                label: 'Tipo de Embalaje'
+            certifications:
+                label: 'Certificaciones'

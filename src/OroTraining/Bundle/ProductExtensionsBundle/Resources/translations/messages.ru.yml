@@ -1,0 +1,9 @@
+oro_training:
+    product_extensions:
+        product:
+            external_id:
+                label: 'Внешний ID'
+            packaging_type:
+                label: 'Тип упаковки'
+            certifications:
+                label: 'Сертификаты'
