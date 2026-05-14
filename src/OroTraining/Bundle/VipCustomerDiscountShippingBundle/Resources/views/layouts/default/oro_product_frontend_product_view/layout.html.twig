@@ -1,0 +1,10 @@
+{% block _vip_shipping_discount_banner_widget %}
+    {% if block.vars.eligible %}
+        <div class="notification-flash notification-flash--success vip-shipping-discount-banner">
+            <span class="notification-flash__icon"></span>
+            <span class="notification-flash__message">
+                {{ 'oro_training.vip_customer_discount_shipping.pdp.shipping_discount_banner'|trans }}
+            </span>
+        </div>
+    {% endif %}
+{% endblock %}

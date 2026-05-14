@@ -1,0 +1,27 @@
+services:
+    oro_training.vip_customer_discount_shipping.shipping_discount_eligibility_checker:
+        class: OroTraining\Bundle\VipCustomerDiscountShippingBundle\Service\ShippingDiscountEligibilityChecker
+
+    oro_training.vip_customer_discount_shipping.product_list.vip_shipping_discount_label:
+        class: OroTraining\Bundle\VipCustomerDiscountShippingBundle\EventListener\Frontend\ProductListVipShippingDiscountLabelListener
+        arguments:
+            - '@oro_training.vip_customer_discount_shipping.shipping_discount_eligibility_checker'
+            - '@security.token_storage'
+            - '@doctrine'
+        tags:
+            - { name: kernel.event_listener, event: oro_product.product_list.build_result, method: onBuildResult, priority: -200 }
+
+    oro_training.vip_customer_discount_shipping.layout.data_provider.vip_shipping_discount:
+        class: OroTraining\Bundle\VipCustomerDiscountShippingBundle\Layout\DataProvider\VipShippingDiscountDataProvider
+        arguments:
+            - '@oro_training.vip_customer_discount_shipping.shipping_discount_eligibility_checker'
+            - '@security.token_storage'
+        tags:
+            - { name: layout.data_provider, alias: vip_shipping_discount }
+
+    oro_training.vip_customer_discount_shipping.event_listener.vip_shipping_discount:
+        class: OroTraining\Bundle\VipCustomerDiscountShippingBundle\EventListener\VipShippingDiscountListener
+        arguments:
+            - '@oro_training.vip_customer_discount_shipping.shipping_discount_eligibility_checker'
+        tags:
+            - { name: kernel.event_listener, event: oro_shipping.applicable_methods, method: modifyPrices }
