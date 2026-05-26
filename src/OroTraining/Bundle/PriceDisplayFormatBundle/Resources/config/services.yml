@@ -1,0 +1,7 @@
+services:
+    OroTraining\Bundle\PriceDisplayFormatBundle\Formatter\CustomNumberFormatter:
+        decorates: oro_locale.formatter.number
+        arguments:
+            - '@oro_locale.settings'
+            - '@oro_locale.formatter.factory.intl_number_formatter'
+            - '@oro_frontend.request.frontend_helper'
