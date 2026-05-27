@@ -1,0 +1,8 @@
+layout:
+    actions:
+        - '@setBlockTheme':
+            themes: 'scroll_top.html.twig'
+        - '@add':
+            id: scroll_top_button
+            parentId: page_content
+            blockType: block

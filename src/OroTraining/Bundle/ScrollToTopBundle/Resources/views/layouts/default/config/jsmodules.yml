@@ -1,0 +1,3 @@
+dynamic-imports:
+    oroproduct:
+        - orotrainingscrolltotop/js/app/components/scroll-top-component
