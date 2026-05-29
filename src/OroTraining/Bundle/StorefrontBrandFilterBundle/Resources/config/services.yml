@@ -1,0 +1,12 @@
+services:
+    oro_training_storefront_brand_filter.api.processor.check_brand_filter_permission:
+        class: OroTraining\Bundle\StorefrontBrandFilterBundle\Api\Processor\CheckBrandFilterPermission
+        arguments:
+            - '@security.authorization_checker'
+        tags:
+            - name: oro.api.processor
+              action: get_list
+              group: initialize
+              requestType: frontend
+              class: Oro\Bundle\ProductBundle\Entity\Product
+              priority: -70
