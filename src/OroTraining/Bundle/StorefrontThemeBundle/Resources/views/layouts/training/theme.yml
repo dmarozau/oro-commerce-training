@@ -1,0 +1,7 @@
+label: 'Training Theme'
+description: 'OroCommerce Training custom storefront theme with Nunito font. Extends the default theme.'
+groups: [ commerce ]
+parent: default
+icon: ~
+rtl_support: false
+svg_icons_support: true

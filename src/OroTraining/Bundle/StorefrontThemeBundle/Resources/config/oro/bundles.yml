@@ -1,0 +1,2 @@
+bundles:
+    - { name: OroTraining\Bundle\StorefrontThemeBundle\OroTrainingStorefrontThemeBundle, priority: 220 }
