@@ -1,0 +1,13 @@
+services:
+    OroTraining\Bundle\CartPromotionCmsBlockBundle\Form\Extension\PromotionTypeExtension:
+        arguments:
+            - '@oro_entity_config.provider.extend'
+        tags:
+            - { name: form.type_extension, extended_type: Oro\Bundle\PromotionBundle\Form\Type\PromotionType }
+
+    orotraining_cart_promotion_cms_block.layout.data_provider.cart_promotion_cms_block_provider:
+        class: 'OroTraining\Bundle\CartPromotionCmsBlockBundle\Layout\DataProvider\CartPromotionCmsBlockProvider'
+        arguments:
+            - '@oro_promotion.promotion_provider'
+        tags:
+            - { name: layout.data_provider, alias: cart_promotion_cms_block }
