@@ -1,0 +1,78 @@
+/* @theme: training; */
+
+/**
+ * OroCommerce Training Theme — Custom FrontStore Theme
+ *
+ * Font: Nunito (loaded from Google Fonts CDN)
+ * https://fonts.google.com/specimen/Nunito
+ *
+ * This file replaces `bundles/oroui/default/scss/settings/global-settings.scss`
+ * via the override syntax in assets.yml. By replacing this file we can set
+ * $theme-fonts BEFORE _typography.scss processes it (with !default), so
+ * Nunito becomes the base font inherited by every component.
+ */
+
+// --------------------------------------------------------------------------
+// 1. Load Nunito from Google Fonts CDN.
+//    CSS @import rules are output verbatim by Dart Sass. Because this file is
+//    the first input in the compilation chain, the @import will appear at the
+//    very top of the compiled styles.css, which is required by the CSS spec.
+// --------------------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+// --------------------------------------------------------------------------
+// 2. Base path variable — required before $theme-fonts path interpolation.
+// --------------------------------------------------------------------------
+$global-url: '~bundles' !default;
+
+// --------------------------------------------------------------------------
+// 3. Override $theme-fonts.
+//    Setting this BEFORE @import of UIBundle _variables.scss (which imports
+//    _typography.scss) ensures the !default guard there will NOT overwrite
+//    our value, so get-font-name('main') returns 'Nunito'.
+//
+//    font-awesome and only-bullets are preserved unchanged so icons and the
+//    password-masking font continue to work.
+// --------------------------------------------------------------------------
+$theme-fonts: (
+    // Main site font — Nunito (no local variants; loaded via Google Fonts above)
+    'main': (
+        'family': 'Nunito',
+        'variants': (),
+        'formats': ()
+    ),
+    // Icon font — unchanged from default theme
+    'font-awesome': (
+        'family': 'FontAwesome',
+        'variants': (
+            (
+                'path': '~@oroinc/font-awesome/fonts/fontawesome-webfont',
+                'weight': normal,
+                'style': normal
+            )
+        ),
+        'formats': ('woff2', 'woff')
+    ),
+    // Password-masking bullet font — unchanged from default theme
+    'only-bullets': (
+        'family': 'only-bullets',
+        'variants': (
+            (
+                'path': '#{$global-url}/orofrontend/default/fonts/only-bullets/only-bullets-regular',
+                'weight': normal,
+                'style': normal
+            )
+        ),
+        'formats': ('woff2', 'woff')
+    )
+);
+
+// --------------------------------------------------------------------------
+// 4. Import core UIBundle SCSS utilities.
+//    Paths are resolved from the SCSS includePaths root (public/bundles/).
+//    _variables.scss internally imports _typography.scss, which will now
+//    pick up our $theme-fonts and derive $base-font = 'Nunito', …
+// --------------------------------------------------------------------------
+@import 'oroui/default/scss/settings/functions';
+@import 'oroui/default/scss/settings/variables';
+@import 'oroui/default/scss/settings/mixins';

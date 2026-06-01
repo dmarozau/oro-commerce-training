@@ -1,0 +1,7 @@
+styles:
+    inputs:
+        # Replace the UIBundle's global-settings.scss with our custom version.
+        # This allows us to override $theme-fonts BEFORE _typography.scss processes it,
+        # so that Nunito becomes the base font for the entire theme.
+        - 'bundles/oroui/default/scss/settings/global-settings.scss': 'bundles/orotrainingstorefronttheme/scss/settings/global-settings.scss'
+    output: 'css/styles.css'
