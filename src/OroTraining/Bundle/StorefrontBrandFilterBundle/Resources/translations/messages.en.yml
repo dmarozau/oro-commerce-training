@@ -1,0 +1,7 @@
+oro:
+    training:
+        storefront_brand_filter:
+            acl:
+                brand_filter:
+                    label: Use Brand Filter in API
+                    description: Allows a customer user to filter storefront products by brand via the API (filter[brand] parameter).

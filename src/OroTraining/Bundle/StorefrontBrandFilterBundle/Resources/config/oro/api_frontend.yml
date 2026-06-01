@@ -1,0 +1,10 @@
+api:
+    entities:
+        Oro\Bundle\ProductBundle\Entity\Product:
+            fields:
+                brand:
+                    exclude: false
+            filters:
+                fields:
+                    brand:
+                        allow_array: true

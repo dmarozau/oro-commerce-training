@@ -1,0 +1,8 @@
+acls:
+    oro_training_brand_filter:
+        type: action
+        label: oro.training.storefront_brand_filter.acl.brand_filter.label
+        description: oro.training.storefront_brand_filter.acl.brand_filter.description
+        group_name: "commerce"
+        category: "catalog"
+        bindings: ~

@@ -1,0 +1,2 @@
+bundles:
+    - { name: OroTraining\Bundle\StorefrontBrandFilterBundle\OroTrainingStorefrontBrandFilterBundle, priority: 210 }
