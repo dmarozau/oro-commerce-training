@@ -1,0 +1,12 @@
+layout:
+    actions:
+        - '@setBlockTheme':
+            themes: 'layout.html.twig'
+        - '@add':
+            id: vip_shipping_discount_banner
+            parentId: product_view_primary_container
+            blockType: block
+            siblingId: product_view_line_item_container_wrapper
+            options:
+                vars:
+                    eligible: '=data["vip_shipping_discount"].isEligible(data["oro_product_variant"].getProductVariantOrProduct(data))'

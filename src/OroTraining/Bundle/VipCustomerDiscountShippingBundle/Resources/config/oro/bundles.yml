@@ -1,0 +1,2 @@
+bundles:
+    - { name: OroTraining\Bundle\VipCustomerDiscountShippingBundle\OroTrainingVipCustomerDiscountShippingBundle, priority: 300 }
