@@ -1,0 +1,62 @@
+datagrids:
+    products-grid:
+        source:
+            query:
+                select:
+                    - product.external_id
+                    - IDENTITY(product.packaging_type) as packaging_type
+                    - product.certificationsSnapshot
+
+        columns:
+            external_id:
+                label:      oro_training.product_extensions.product.external_id.label
+                renderable: true
+                order:      25
+
+            packaging_type:
+                label:         oro_training.product_extensions.product.packaging_type.label
+                renderable:    true
+                order:         26
+                frontend_type: html
+                type:          twig
+                template:      "@OroEntityExtend/Datagrid/Property/enum.html.twig"
+                context:
+                    entity_class: Extend\Entity\EV_Prod_Packaging_Type
+
+            certifications:
+                label:         oro_training.product_extensions.product.certifications.label
+                renderable:    true
+                order:         27
+                frontend_type: html
+                export_type:   list
+                type:          twig
+                template:      "@OroEntityExtend/Datagrid/Property/multiEnum.html.twig"
+                context:
+                    entity_class: Extend\Entity\EV_Prod_Certifications
+                data_name:     certificationsSnapshot
+
+        sorters:
+            columns:
+                external_id:
+                    data_name: product.external_id
+                packaging_type:
+                    data_name: packaging_type
+
+        filters:
+            columns:
+                external_id:
+                    type:       string
+                    data_name:  product.external_id
+                    renderable: true
+
+                packaging_type:
+                    type:       enum
+                    data_name:  product.packaging_type
+                    enum_code:  prod_packaging_type
+                    renderable: true
+
+                certifications:
+                    type:       multi_enum
+                    data_name:  product.certifications
+                    enum_code:  prod_certifications
+                    renderable: true
