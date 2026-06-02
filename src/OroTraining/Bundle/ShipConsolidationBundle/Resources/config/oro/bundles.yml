@@ -1,0 +1,2 @@
+bundles:
+    - { name: OroTraining\Bundle\ShipConsolidationBundle\OroTrainingShipConsolidationBundle, priority: 200 }

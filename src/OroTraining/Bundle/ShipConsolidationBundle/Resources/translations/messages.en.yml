@@ -1,0 +1,19 @@
+oro_training:
+    ship_consolidation:
+        checkout:
+            is_ship_consolidation:
+                label: 'Ship Consolidation'
+        order:
+            is_ship_consolidation:
+                label: 'Ship Consolidation'
+        customer:
+            consolidation_fee:
+                label: 'Consolidation Fee Override'
+        system_configuration:
+            groups:
+                ship_consolidation:
+                    label: 'Ship Consolidation'
+            fields:
+                consolidation_fee:
+                    label: 'Consolidation Fee'
+                    tooltip: 'Fee applied when the buyer opts in for consolidated shipment. Leave empty to inherit from the parent scope.'
