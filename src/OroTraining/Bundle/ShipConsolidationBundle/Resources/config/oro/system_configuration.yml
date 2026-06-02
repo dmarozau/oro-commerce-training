@@ -1,0 +1,51 @@
+system_configuration:
+    groups:
+        ship_consolidation:
+            title: oro_training.ship_consolidation.system_configuration.groups.ship_consolidation.label
+            icon: fa-cubes
+        ship_consolidation_settings:
+            title: oro_training.ship_consolidation.system_configuration.groups.ship_consolidation.label
+
+    fields:
+        oro_training_ship_consolidation.consolidation_fee:
+            data_type: decimal
+            type: Symfony\Component\Form\Extension\Core\Type\NumberType
+            options:
+                label: oro_training.ship_consolidation.system_configuration.fields.consolidation_fee.label
+                tooltip: oro_training.ship_consolidation.system_configuration.fields.consolidation_fee.tooltip
+                required: false
+                scale: 2
+
+    tree:
+        system_configuration:
+            commerce:
+                children:
+                    shipping:
+                        children:
+                            ship_consolidation:
+                                children:
+                                    ship_consolidation_settings:
+                                        children:
+                                            - oro_training_ship_consolidation.consolidation_fee
+
+        website_configuration:
+            commerce:
+                children:
+                    shipping:
+                        children:
+                            ship_consolidation:
+                                children:
+                                    ship_consolidation_settings:
+                                        children:
+                                            - oro_training_ship_consolidation.consolidation_fee
+
+        customer_configuration:
+            commerce:
+                children:
+                    shipping:
+                        children:
+                            ship_consolidation:
+                                children:
+                                    ship_consolidation_settings:
+                                        children:
+                                            - oro_training_ship_consolidation.consolidation_fee

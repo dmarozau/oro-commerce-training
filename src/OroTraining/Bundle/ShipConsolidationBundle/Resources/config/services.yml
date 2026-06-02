@@ -1,0 +1,15 @@
+services:
+    OroTraining\Bundle\ShipConsolidationBundle\Service\ConsolidationFeeResolver:
+        arguments:
+            - '@oro_config.manager'
+
+    OroTraining\Bundle\ShipConsolidationBundle\Workflow\ShipConsolidationWorkflowExtension:
+        tags:
+            - { name: oro.workflow.definition_builder.extension }
+
+    OroTraining\Bundle\ShipConsolidationBundle\Command\ResolveConsolidationFeeCommand:
+        arguments:
+            - '@OroTraining\Bundle\ShipConsolidationBundle\Service\ConsolidationFeeResolver'
+            - '@doctrine'
+        tags:
+            - { name: console.command }
