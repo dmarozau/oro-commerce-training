@@ -1,0 +1,7 @@
+services:
+    oro_training_product_status_filter.event_listener.product_grid:
+        class: OroTraining\Bundle\ProductStatusFilterBundle\EventListener\ProductGridListener
+        arguments:
+            - '@security.authorization_checker'
+        tags:
+            - { name: kernel.event_listener, event: oro_datagrid.datagrid.build.after.products-grid, method: onBuildAfter }
