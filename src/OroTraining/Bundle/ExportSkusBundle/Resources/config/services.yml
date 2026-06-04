@@ -1,0 +1,13 @@
+services:
+    OroTraining\Bundle\ExportSkusBundle\Datagrid\MassAction\ExportSkusMassActionHandler:
+        public: true
+        arguments:
+            - '@router'
+            - '@translator'
+            - '@oro_importexport.file.file_manager'
+
+    OroTraining\Bundle\ExportSkusBundle\Controller\ExportSkusController:
+        arguments:
+            - '@oro_importexport.file.file_manager'
+        tags:
+            - { name: controller.service_arguments }

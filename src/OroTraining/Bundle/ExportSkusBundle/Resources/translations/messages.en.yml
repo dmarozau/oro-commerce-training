@@ -1,0 +1,5 @@
+oro_training:
+    export_skus:
+        mass_action:
+            success: '%count% SKU(s) exported and ready for download.'
+            empty:   'No products selected or no SKUs found.'

@@ -1,0 +1,7 @@
+dynamic-imports:
+    orodatagrid:
+        - oro/datagrid/action/export-skus-mass-action
+        - orotrainingexportskus/js/datagrid/builder/mass-action-toolbar-builder
+
+aliases:
+    oro/datagrid/action/export-skus-mass-action$: orotrainingexportskus/js/datagrid/action/export-skus-mass-action

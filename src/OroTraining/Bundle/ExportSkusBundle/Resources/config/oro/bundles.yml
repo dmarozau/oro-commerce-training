@@ -1,0 +1,2 @@
+bundles:
+    - OroTraining\Bundle\ExportSkusBundle\OroTrainingExportSkusBundle
