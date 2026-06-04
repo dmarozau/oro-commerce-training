@@ -1,0 +1,4 @@
+oro_training_export_skus:
+    resource:     "@OroTrainingExportSkusBundle/Controller/ExportSkusController.php"
+    type:         attribute
+    prefix:       /

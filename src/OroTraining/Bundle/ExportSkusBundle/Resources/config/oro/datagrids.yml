@@ -1,0 +1,14 @@
+datagrids:
+    products-grid:
+        options:
+            jsmodules:
+                - orotrainingexportskus/js/datagrid/builder/mass-action-toolbar-builder
+        mass_actions:
+            export_skus:
+                type: ajax
+                label: 'Export SKUs'
+                icon: download
+                handler: OroTraining\Bundle\ExportSkusBundle\Datagrid\MassAction\ExportSkusMassActionHandler
+                frontend_type: export-skus-mass
+                data_identifier: product.id
+                confirmation: false
