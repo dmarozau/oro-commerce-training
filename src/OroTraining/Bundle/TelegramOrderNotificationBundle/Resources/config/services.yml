@@ -1,0 +1,15 @@
+services:
+    oro_training.telegram_order_notification.notifier:
+        class: OroTraining\Bundle\TelegramOrderNotificationBundle\Service\TelegramNotifier
+        arguments:
+            - '@http_client'
+            - '@logger'
+            - '%env(default::TELEGRAM_BOT_TOKEN)%'
+            - '%env(default::TELEGRAM_CHAT_ID)%'
+
+    oro_training.telegram_order_notification.listener.order_created:
+        class: OroTraining\Bundle\TelegramOrderNotificationBundle\EventListener\OrderCreatedListener
+        arguments:
+            - '@oro_training.telegram_order_notification.notifier'
+        tags:
+            - { name: doctrine.orm.entity_listener, entity: 'Oro\Bundle\OrderBundle\Entity\Order', event: postPersist }
