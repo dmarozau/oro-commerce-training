@@ -1,0 +1,13 @@
+services:
+    oro_training_price_hide.twig.customer_group_price_extension:
+        class: OroTraining\Bundle\PriceHideBundle\Twig\CustomerGroupPriceExtension
+        arguments:
+            - '@security.token_storage'
+            - '@oro_customer.provider.customer_user_relations_provider'
+        tags:
+            - { name: twig.extension }
+
+    oro_training_price_hide.form.extension.customer_group_hide_prices:
+        class: OroTraining\Bundle\PriceHideBundle\Form\Extension\CustomerGroupHidePricesFormExtension
+        tags:
+            - { name: form.type_extension }

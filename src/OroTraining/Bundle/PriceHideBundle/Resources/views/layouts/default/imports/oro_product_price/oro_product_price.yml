@@ -1,0 +1,4 @@
+layout:
+    actions:
+        - '@setBlockTheme':
+            themes: '@OroTrainingPriceHide/layouts/default/imports/oro_product_price/oro_product_price.html.twig'
