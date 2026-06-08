@@ -1,0 +1,36 @@
+{% block __oro_product_price__product_price_component_widget %}
+    {% do block|merge_context({
+        showValuePrice: showValuePrice,
+        showListedPrice: showListedPrice
+    }) %}
+
+    {% if is_customer_group_prices_hidden() %}
+        <div class="product-price__call-us">
+            {{ 'oro_training.price_hide.frontend.call_us'|trans }}
+        </div>
+    {% elseif not is_price_hidden(product, matrixFormType|default('') == 'none') %}
+        {% set attr = layout_attr_defaults(attr, {
+            'data-page-component-module': 'oroui/js/app/components/view-component',
+            '~data-page-component-options': {
+                view: 'oropricing/js/app/views/list-item-product-prices-view',
+                showValuePrice: showValuePrice,
+                showListedPrice: showListedPrice,
+                modelAttr: {
+                    prices: productPrices,
+                }
+            }
+        }) %}
+        {% if productPrices is not empty or forceComponentRender %}
+            {% set attr = layout_attr_defaults(attr, {
+                '~class': ' product-price product-price__main'
+            }) %}
+            <div {{ block('block_attributes') }}>
+                {{ block_widget(block) }}
+            </div>
+        {% else %}
+            <div class="product-price__not_found">
+                {{ 'oro.pricing.frontend.product_prices.empty_prices'|trans }}
+            </div>
+        {% endif %}
+    {% endif %}
+{% endblock %}

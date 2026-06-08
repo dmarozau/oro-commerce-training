@@ -1,0 +1,7 @@
+oro_training:
+    price_hide:
+        customer_group:
+            hide_prices:
+                label: Hide Prices
+        frontend:
+            call_us: Call Us

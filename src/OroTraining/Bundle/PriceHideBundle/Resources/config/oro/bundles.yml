@@ -1,0 +1,2 @@
+bundles:
+    - { name: OroTraining\Bundle\PriceHideBundle\OroTrainingPriceHideBundle, priority: 200 }
