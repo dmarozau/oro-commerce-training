@@ -1,0 +1,8 @@
+services:
+
+    # Extends the storefront registration form with the IP-tracking consent checkbox
+    OroTraining\Bundle\CustomerRegistrationConsentBundle\Form\Extension\RegistrationIpConsentExtension:
+        arguments:
+            - '@oro_entity_config.provider.extend'
+        tags:
+            - { name: form.type_extension, extended_type: Oro\Bundle\CustomerBundle\Form\Type\FrontendCustomerUserRegistrationType }

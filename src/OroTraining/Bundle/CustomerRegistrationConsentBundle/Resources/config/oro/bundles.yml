@@ -1,0 +1,2 @@
+bundles:
+    - { name: OroTraining\Bundle\CustomerRegistrationConsentBundle\OroTrainingCustomerRegistrationConsentBundle, priority: 200 }
