@@ -1,0 +1,4 @@
+oro_training.customer_registration_consent.form.allow_ip_tracking.label: "Allow my IP to be used for personalization (discounts & regional offers)"
+
+oro_training.customer_registration_consent.customer_user.allow_ip_tracking.label: "Allow IP Tracking"
+oro_training.customer_registration_consent.customer_user.allow_ip_tracking.description: "The customer has consented to use their IP address for regional personalization and discount assignment."
