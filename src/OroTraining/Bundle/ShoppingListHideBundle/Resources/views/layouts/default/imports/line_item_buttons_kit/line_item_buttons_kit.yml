@@ -1,0 +1,8 @@
+layout:
+    actions:
+        - '@setBlockTheme':
+            themes: '@OroTrainingShoppingListHide/layouts/default/imports/line_item_buttons_kit/line_item_buttons_kit.html.twig'
+        - '@setOption':
+            id: __button
+            optionName: visible
+            optionValue: '=!data["oro_training_shopping_list_hide"].isPricesHidden() && (context["is_logged_in"] || data["feature"].isFeatureEnabled("guest_shopping_list"))'
