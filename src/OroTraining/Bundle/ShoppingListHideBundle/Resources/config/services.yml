@@ -1,0 +1,24 @@
+services:
+    oro_training_shopping_list_hide.layout.data_provider.shopping_list_hide:
+        class: OroTraining\Bundle\ShoppingListHideBundle\Layout\DataProvider\ShoppingListHideDataProvider
+        arguments:
+            - '@security.token_storage'
+            - '@oro_customer.provider.customer_user_relations_provider'
+        tags:
+            - { name: layout.data_provider, alias: oro_training_shopping_list_hide }
+
+    oro_training_shopping_list_hide.event_listener.access:
+        class: OroTraining\Bundle\ShoppingListHideBundle\EventListener\ShoppingListHideAccessListener
+        arguments:
+            - '@oro_training_shopping_list_hide.layout.data_provider.shopping_list_hide'
+        tags:
+            - { name: kernel.event_listener, event: kernel.request, method: onKernelRequest }
+
+    oro_training_shopping_list_hide.menu.shopping_list_hide_menu_builder:
+        class: OroTraining\Bundle\ShoppingListHideBundle\Menu\ShoppingListHideMenuBuilder
+        arguments:
+            - '@oro_training_shopping_list_hide.layout.data_provider.shopping_list_hide'
+        tags:
+            - { name: kernel.event_listener, event: 'oro_menu.configure.frontend_menu', method: onMenuConfigure }
+            - { name: kernel.event_listener, event: 'oro_menu.configure.oro_customer_menu', method: onMenuConfigure }
+            - { name: kernel.event_listener, event: 'oro_menu.configure.oro_customer_menu_refreshing_teal', method: onMenuConfigure }

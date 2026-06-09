@@ -1,0 +1,10 @@
+layout:
+    actions:
+        - '@setOption':
+            id: __line_item_form_buttons_shopping_list
+            optionName: visible
+            optionValue: '=!data["oro_training_shopping_list_hide"].isPricesHidden() && data["acl"].isGranted("oro_shopping_list_frontend_update") && (context["is_logged_in"] || (!context["is_logged_in"] && data["feature"].isFeatureEnabled("guest_shopping_list")))'
+        - '@setOption':
+            id: __shopping_list_quick_search
+            optionName: visible
+            optionValue: '=!data["oro_training_shopping_list_hide"].isPricesHidden() && data["acl"].isGranted("oro_shopping_list_frontend_update") && (context["is_logged_in"] || (!context["is_logged_in"] && data["feature"].isFeatureEnabled("guest_shopping_list")))'

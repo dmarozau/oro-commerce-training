@@ -1,0 +1,6 @@
+layout:
+    actions:
+        - '@setOption':
+            id: __shopping_lists
+            optionName: visible
+            optionValue: '=!data["oro_training_shopping_list_hide"].isPricesHidden()'

@@ -1,0 +1,10 @@
+layout:
+    actions:
+        - '@setOption':
+            id: __product_line_item_form_fields
+            optionName: visible
+            optionValue: '=!data["oro_training_shopping_list_hide"].isPricesHidden()'
+        - '@setOption':
+            id: __product_shopping_lists
+            optionName: visible
+            optionValue: '=!data["oro_training_shopping_list_hide"].isPricesHidden()'
