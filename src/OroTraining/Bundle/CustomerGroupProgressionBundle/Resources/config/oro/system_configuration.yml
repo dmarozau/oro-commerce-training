@@ -1,0 +1,88 @@
+system_configuration:
+    groups:
+        customer_group_progression:
+            title: oro_training.customer_group_progression.system_configuration.groups.customer_group_progression.title
+            icon: 'fa-level-up'
+        customer_group_progression_registration:
+            title: oro_training.customer_group_progression.system_configuration.groups.customer_group_progression_registration.title
+        customer_group_progression_settings:
+            title: oro_training.customer_group_progression.system_configuration.groups.customer_group_progression_settings.title
+
+    fields:
+        oro_training_customer_group_progression.default_registration_group:
+            ui_only: true
+            data_type: integer
+            type: Oro\Bundle\CustomerBundle\Form\Type\CustomerGroupSelectType
+            options:
+                required: true # changed from false to true
+                create_enabled: false
+                resettable: false
+                constraints:
+                    - NotBlank: ~
+                configs:
+                    allowClear: false # changed from true to false
+                attr:
+                    class: control-subgroup
+                label: oro_training.customer_group_progression.system_configuration.fields.default_registration_group.label
+                tooltip: oro_training.customer_group_progression.system_configuration.fields.default_registration_group.tooltip
+
+        # --- Retail -> Wholesale Customers ---
+        oro_training_customer_group_progression.retail_to_wholesale_enabled:
+            data_type: boolean
+            type: Oro\Bundle\ConfigBundle\Form\Type\ConfigCheckbox
+            priority: 100
+            options:
+                label: oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_enabled.label
+                tooltip: oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_enabled.tooltip
+                required: false
+
+        oro_training_customer_group_progression.retail_to_wholesale_threshold:
+            data_type: float
+            type: Symfony\Component\Form\Extension\Core\Type\IntegerType
+            priority: 90
+            options:
+                label: oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_threshold.label
+                tooltip: oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_threshold.tooltip
+                required: true
+                constraints:
+                    - NotBlank: ~
+
+        # --- Wholesale Customers -> Partners ---
+        oro_training_customer_group_progression.wholesale_to_partners_enabled:
+            data_type: boolean
+            type: Oro\Bundle\ConfigBundle\Form\Type\ConfigCheckbox
+            priority: 80
+            options:
+                label: oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_enabled.label
+                tooltip: oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_enabled.tooltip
+                required: false
+
+        oro_training_customer_group_progression.wholesale_to_partners_threshold:
+            data_type: float
+            type: Symfony\Component\Form\Extension\Core\Type\IntegerType
+            priority: 70
+            options:
+                label: oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_threshold.label
+                tooltip: oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_threshold.tooltip
+                required: true
+                constraints:
+                    - NotBlank: ~
+
+    tree:
+        system_configuration:
+            commerce:
+                children:
+                    customer:
+                        children:
+                            customer_group_progression:
+                                priority: 50
+                                children:
+                                    customer_group_progression_registration:
+                                        children:
+                                            - oro_training_customer_group_progression.default_registration_group
+                                    customer_group_progression_settings:
+                                        children:
+                                            - oro_training_customer_group_progression.retail_to_wholesale_enabled
+                                            - oro_training_customer_group_progression.retail_to_wholesale_threshold
+                                            - oro_training_customer_group_progression.wholesale_to_partners_enabled
+                                            - oro_training_customer_group_progression.wholesale_to_partners_threshold

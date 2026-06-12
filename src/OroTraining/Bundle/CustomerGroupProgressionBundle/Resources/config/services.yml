@@ -1,0 +1,37 @@
+services:
+    # Form type that wraps CustomerGroupSelectType and adds entity ↔ ID model transformer
+    oro_training_customer_group_progression.form.type.customer_group_id:
+        class: OroTraining\Bundle\CustomerGroupProgressionBundle\Form\Type\CustomerGroupIdType
+        arguments:
+            - '@doctrine'
+        tags:
+            - { name: form.type }
+
+    # Assigns the default Customer Group (configured in System → Configuration)
+    # to every newly registered CustomerUser — fires on registration form BEFORE_FLUSH.
+    oro_training_customer_group_progression.event_listener.customer_registration_group:
+        class: OroTraining\Bundle\CustomerGroupProgressionBundle\EventListener\CustomerRegistrationGroupListener
+        arguments:
+            - '@oro_config.manager'
+            - '@doctrine'
+        tags:
+            - { name: kernel.event_listener, event: oro.form.update_handler.before_entity_flush, method: onBeforeFlush }
+
+    oro_training_customer_group_progression.event_listener.system_config.default_registration_group:
+        class: OroTraining\Bundle\CustomerGroupProgressionBundle\EventListener\DefaultCustomerGroupSystemConfigListener
+        arguments:
+            - '@doctrine'
+            - 'oro_training_customer_group_progression.default_registration_group'
+        tags:
+            - { name: kernel.event_listener, event: oro_config.settings_form_preset, method: onFormPreSetData }
+            - { name: kernel.event_listener, event: oro_config.settings_before_save, method: onSettingsSaveBefore }
+
+    oro_training_customer_group_progression.event_listener.order_place:
+        class: OroTraining\Bundle\CustomerGroupProgressionBundle\EventListener\OrderPlaceListener
+        arguments:
+            - '@oro_config.manager'
+            - '@oro_entity.doctrine_helper'
+            - '@doctrine'
+            - '@?logger'
+        tags:
+            - { name: doctrine.orm.entity_listener, entity: 'Oro\Bundle\OrderBundle\Entity\Order', event: postPersist }

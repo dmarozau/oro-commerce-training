@@ -1,0 +1,20 @@
+# System configuration groups
+oro_training.customer_group_progression.system_configuration.groups.customer_group_progression.title: "Customer Group"
+oro_training.customer_group_progression.system_configuration.groups.customer_group_progression_registration.title: "Registration Defaults"
+oro_training.customer_group_progression.system_configuration.groups.customer_group_progression_settings.title: "Progression Thresholds"
+
+# Default group on registration
+oro_training.customer_group_progression.system_configuration.fields.default_registration_group.label: "Default Customer Group after Registration"
+oro_training.customer_group_progression.system_configuration.fields.default_registration_group.tooltip: "The customer group automatically assigned to every newly registered customer. Leave empty to assign no group (original behaviour)."
+
+# Retail → Wholesale
+oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_enabled.label: "Enable Retail → Wholesale upgrade"
+oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_enabled.tooltip: "When enabled, customers are automatically moved to the Wholesale Customers group once their cumulative spend reaches the threshold below."
+oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_threshold.label: "Retail → Wholesale threshold (USD)"
+oro_training.customer_group_progression.system_configuration.fields.retail_to_wholesale_threshold.tooltip: "Total amount a customer must spend (across all completed orders) to be automatically upgraded from All Customers to Wholesale Customers."
+
+# Wholesale → Partners
+oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_enabled.label: "Enable Wholesale → Partners upgrade"
+oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_enabled.tooltip: "When enabled, customers are automatically moved to the Partners group once their cumulative spend reaches the threshold below."
+oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_threshold.label: "Wholesale → Partners threshold (USD)"
+oro_training.customer_group_progression.system_configuration.fields.wholesale_to_partners_threshold.tooltip: "Total amount a customer must spend (across all completed orders) to be automatically upgraded from Wholesale Customers to Partners."
