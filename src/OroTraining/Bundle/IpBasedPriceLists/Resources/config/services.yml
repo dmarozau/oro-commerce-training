@@ -1,0 +1,21 @@
+parameters:
+    oro_training.ip_based_price_lists.geoip.db_path: '%kernel.project_dir%/var/data/geoip/GeoLite2-Country.mmdb'
+
+services:
+    geoip2.database.reader:
+        class: GeoIp2\Database\Reader
+        arguments:
+            - '%oro_training.ip_based_price_lists.geoip.db_path%'
+
+    OroTraining\Bundle\IpBasedPriceLists\Guesser\GeoIpGuesser:
+        arguments:
+            - '@request_stack'
+            - '@geoip2.database.reader'
+
+    OroTraining\Bundle\IpBasedPriceLists\EventListener\IpBasedPriceListAssigner:
+        arguments:
+            - '@doctrine'
+            - '@OroTraining\Bundle\IpBasedPriceLists\Guesser\GeoIpGuesser'
+            - '@oro_pricing.price_list_relation_trigger_handler'
+        tags:
+            - { name: kernel.event_listener, event: security.interactive_login, method: onInteractiveLogin }
