@@ -1,0 +1,28 @@
+services:
+    oro_training_restrict_guest_checkout_by_product.layout.data_provider.add_to_shopping_list_hide:
+        class: OroTraining\Bundle\RestrictGuestCheckoutByProductBundle\Layout\DataProvider\AddToShoppingListHideDataProvider
+        arguments:
+            - '@security.token_storage'
+        tags:
+            - { name: layout.data_provider, alias: oro_training_add_to_shopping_list_hide }
+
+    oro_training_restrict_guest_checkout_by_product.twig.restrict_guest_checkout_extension:
+        class: OroTraining\Bundle\RestrictGuestCheckoutByProductBundle\Twig\RestrictGuestCheckoutExtension
+        arguments:
+            - '@oro_training.service.guest_checkout_restriction_checker'
+        tags:
+            - { name: twig.extension }
+
+    oro_training.event_listener.restrict_guest_line_item:
+        class: OroTraining\Bundle\RestrictGuestCheckoutByProductBundle\EventListener\RestrictGuestLineItemListener
+        arguments:
+            - '@oro_training.service.guest_checkout_restriction_checker'
+        tags:
+            - { name: doctrine.orm.entity_listener, entity: 'Oro\Bundle\ShoppingListBundle\Entity\LineItem', event: prePersist }
+            - { name: doctrine.orm.entity_listener, entity: 'Oro\Bundle\ShoppingListBundle\Entity\LineItem', event: preUpdate }
+
+    oro_training.service.guest_checkout_restriction_checker:
+        class: OroTraining\Bundle\RestrictGuestCheckoutByProductBundle\Service\GuestCheckoutRestrictionChecker
+        arguments:
+            - '@security.authorization_checker'
+            - '@oro_entity.doctrine_helper'

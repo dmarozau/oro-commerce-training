@@ -1,0 +1,18 @@
+
+{% extends '@OroProduct/layouts/default/imports/oro_product_list_item/oro_product_list_item.html.twig' %}
+
+{% block __oro_product_list_item__product_secondary_content_second_container_widget %}
+
+    {% set isRestricted = (product is defined and is_restricted_guest_checkout(product)) %}
+
+    {% if not isRestricted %}
+        {{ parent() }}
+    {% endif %}
+
+    {% if isRestricted %}
+        {{ 'oro_training.restrict_guest_checkout_by_product.message.register_to_buy'|trans({
+            '%login_url%': path('oro_customer_customer_user_security_login')
+        })|raw }}
+    {% endif %}
+
+{% endblock %}

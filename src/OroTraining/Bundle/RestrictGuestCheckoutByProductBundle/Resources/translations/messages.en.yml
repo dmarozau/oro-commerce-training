@@ -1,0 +1,7 @@
+oro_training:
+    restrict_guest_checkout_by_product:
+        product:
+            restrict_guest_checkout:
+                label: 'Restrict Guest Checkout'
+        message:
+            register_to_buy: 'Please <a href="%login_url%">register</a> and login to buy this product'
