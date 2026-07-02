@@ -1,0 +1,23 @@
+
+{% block _product_line_item_form_buttons_widget %}
+
+    {% set isRestricted = (is_restricted_guest_checkout(block.parent.parent.parent.vars.product)) %}
+
+    {% if not isRestricted %}
+        {% if block.children is not empty %}
+            {% set attr = layout_attr_defaults(attr, {
+                '~class': " product-view-line-item__button"
+            }) %}
+
+            <div {{ block('block_attributes') }}>
+                {{ block_widget(block) }}
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-warning">
+            {{ 'oro_training.restrict_guest_checkout_by_product.message.register_to_buy'|trans({
+                '%login_url%': path('oro_customer_customer_user_security_login')
+            })|raw }}
+        </div>
+    {% endif %}
+{% endblock %}
