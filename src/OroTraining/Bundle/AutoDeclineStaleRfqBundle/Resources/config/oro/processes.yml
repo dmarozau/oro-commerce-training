@@ -1,0 +1,32 @@
+processes:
+    definitions:
+        auto_decline_stale_rfqs:
+            label:   'Auto-Decline Stale Open RFQs'
+            enabled: true
+            order:   10
+            entity:  Oro\Bundle\RFPBundle\Entity\Request
+            actions_configuration:
+                - '@create_datetime':
+                    attribute: $.threshold
+                    time: '-30 days'
+                - '@find_entities':
+                    class: Oro\Bundle\RFPBundle\Entity\Request
+                    attribute: $.requests
+                    where:
+                        and:
+                            - IDENTITY(e.internal_status) = 'open'
+                            - e.createdAt < :threshold
+                    query_parameters:
+                        threshold: $.threshold
+                - '@foreach':
+                    array: $.requests
+                    value: $.request
+                    actions:
+                        - '@request_enum_entity':
+                            enum_code: 'rfp_internal_status'
+                            attribute: $.request.internalStatus
+                            identifier: 'declined'
+    triggers:
+        auto_decline_stale_rfqs:
+            -
+                cron: '* * * * *'

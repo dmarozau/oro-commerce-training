@@ -1,0 +1,7 @@
+services:
+    OroTraining\Bundle\AutoDeclineStaleRfqBundle\Command\DeclineRfqCommand:
+        arguments:
+            - '@doctrine'
+            - '@oro_workflow.process.process_handler'
+        tags:
+            - { name: console.command }
