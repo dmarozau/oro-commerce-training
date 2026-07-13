@@ -1,0 +1,12 @@
+<script>
+loadModules(['orosync/js/sync', 'oroui/js/messenger'], function (sync, messenger) {
+    'use strict';
+    sync.subscribe('oro_training.product_hit', function (data) {
+        messenger.notificationFlashMessage(
+            'success',
+            'Product "' + data.productName + '" (SKU: ' + data.productSku + ') became a Hit! ' +
+            'Sold ' + data.unitsSold + ' units in the last 24 hours.'
+        );
+    });
+});
+</script>

@@ -1,0 +1,25 @@
+services:
+    oro_training.product_hit.websocket_topic:
+        class: OroTraining\Bundle\ProductHitNotificationBundle\Topic\ProductHitWebSocketTopic
+        arguments:
+            - 'oro_training.product_hit.callback'
+        tags:
+            - { name: gos_web_socket.topic }
+
+    oro_training.product_hit.async.check_processor:
+        class: OroTraining\Bundle\ProductHitNotificationBundle\Async\CheckProductHitProcessor
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@oro_sync.websocket_client'
+            - '@cache.app'
+            - '@logger'
+        tags:
+            - { name: oro_message_queue.client.message_processor }
+
+    oro_training.product_hit.listener.order_status_change:
+        class: OroTraining\Bundle\ProductHitNotificationBundle\EventListener\OrderStatusChangeListener
+        arguments:
+            - '@oro_message_queue.client.message_producer'
+        tags:
+            - { name: doctrine.orm.entity_listener, entity: 'Oro\Bundle\OrderBundle\Entity\Order', event: postPersist }
+            - { name: doctrine.orm.entity_listener, entity: 'Oro\Bundle\OrderBundle\Entity\Order', event: postUpdate }

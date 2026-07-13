@@ -1,0 +1,2 @@
+bundles:
+    - { name: OroTraining\Bundle\ProductHitNotificationBundle\OroTrainingProductHitNotificationBundle, priority: 300 }

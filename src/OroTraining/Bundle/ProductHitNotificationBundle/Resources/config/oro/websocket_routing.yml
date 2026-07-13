@@ -1,0 +1,4 @@
+oro_message_queue.message_queue_oro_training_product_hit:
+    channel: 'oro_training.product_hit'
+    handler:
+        callback: 'oro_training.product_hit.callback'
